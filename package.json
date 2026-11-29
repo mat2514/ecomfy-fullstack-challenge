@@ -14,7 +14,8 @@
     "test": "vitest run",
     "test:repeat": "tsx scripts/repeat-tests.ts",
     "loadtest": "tsx scripts/loadtest.ts",
-    "seed": "tsx scripts/seed.ts"
+    "seed": "tsx scripts/seed.ts",
+    "demo:race": "tsx scripts/demo-race.ts"
   },
   "dependencies": {
     "@fastify/static": "^8.0.0",
