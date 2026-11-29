@@ -19,5 +19,5 @@ Hecha sobre un **clon limpio** del repositorio (`git clone` → `npm install` �
 ## Lo que NO se pudo verificar
 - `docker compose up`: el entorno no tenía Docker (escrito, no ejecutado).
 - Estado final de la regla FCC de revocación de consentimiento y horarios de Maryland: marcados **PENDIENTE: confirmar con cliente**.
-- El correo del autor en `git` es un marcador (`matias@example.local`); conviene fijar el real con `git config user.email` antes de entregar (no se reescribió la historia).
+- Correo del autor: corregido en los 18 commits (fechas intactas); la configuración local del repo ya usa el real.
 - Prueba en macOS/Windows: el arranque sin Docker se probó en Linux (ARM64); `embedded-postgres` descarga el binario de la plataforma en `npm install`.
