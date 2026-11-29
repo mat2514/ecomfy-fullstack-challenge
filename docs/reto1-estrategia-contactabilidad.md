@@ -27,20 +27,24 @@ Convenciones: **[F]** dato con fuente citada (URL) · **[H]** hipótesis propia 
 Causas agrupadas; el detalle y las fuentes están en `docs/research/reto1/08-causas-contactabilidad.md`.
 
 **A. Identidad y reputación del número**
+
 - Las etiquetas de spam las ponen operadoras, fabricantes de teléfonos y apps a partir de analítica; viven en la red o app del receptor, no en la línea del agente [F: https://signalwire.com/docs/platform/voice/resolving-spam-labels].
 - Una llamada sin identificar se contesta mucho menos que una identificada: Hiya reportó 2 de cada 10 frente a 7 de cada 10 en 2022 [F: https://www.hiya.com/newsroom/press-releases/should-you-call-text-email-or-video-call-new-research-reveals-consumers-and-businesses-prefer-voice]. Es un dato de un proveedor que vende identificación de llamadas y de consumo general: **orden de magnitud, no benchmark de seguros**.
 - Atestación STIR/SHAKEN baja (B/C) o ausente, y CNAM vacío o inconsistente reducen la confianza de la analítica [F: SignalWire, enlace anterior].
 - Patrones de marcación que parecen spam: mucho volumen por número, llamadas muy cortas, abandono alto [H].
 
 **B. Marcación y velocidad**
+
 - Primer intento lento y reintentos mal espaciados [H]. No cito una cifra de "tiempo de respuesta a leads" porque no la verifiqué en esta investigación.
 - Franjas horarias y zona horaria del prospecto mal calculadas (además del riesgo legal, §11) [H].
 - Configuración del dialer (pacing, número de reintentos, prioridad) [H]. Sin canal alternativo (SMS con consentimiento) el prospecto no tiene cómo devolver la llamada [H].
 
 **C. Calidad del lead (la controla Ecomfy)**
+
 - Teléfonos inválidos, desconectados, VoIP desechable, duplicados o de terceros; consentimiento o intención débil; lead envejecido [H].
 
 **D. Terceros**
+
 - Filtrado de operadoras y apps, modo "silenciar desconocidos", buzón lleno, preferencia por texto.
 
 **Conclusión del diagnóstico.** A y B probablemente explican la mayor parte, pero **sin CDR no puedo asignar porcentajes** y no voy a inventarlos. El primer entregable técnico es la medición que permite hacerlo.
@@ -172,6 +176,7 @@ Aritmética a la vista, **ilustrativa y no una predicción**: 5,000 llamadas de 
 ## 10. Datos que pediría a Ecomfy y supuestos mientras no los tengo (pregunta 8)
 
 **Datos a solicitar** (para validar las hipótesis de §2):
+
 1. CDR de los últimos 60–90 días de una muestra de agentes: número usado, hora de inicio, duración, resultado, operador destino, atestación si existe.
 2. Leads con fecha/hora de recepción, fuente, estado y zona horaria, y su consentimiento (texto, fecha, origen).
 3. Qué dialers y proveedores de telefonía usan los agentes, y qué datos permite exportar cada uno.
@@ -180,6 +185,7 @@ Aritmética a la vista, **ilustrativa y no una predicción**: 5,000 llamadas de 
 6. Política actual de reintentos y horarios; quejas recibidas y bajas (STOP).
 
 **Supuestos mientras no hay datos** (todos marcados para revisión):
+
 - S1: Los agentes usan dialers de terceros con acceso a CDR parcial o exportable [H].
 - S2: Un porcentaje importante de leads llega con consentimiento documentable, pero el formato no es uniforme [H].
 - S3: La etiquetación de spam afecta a una parte de los números, sin saber cuánta [H].
