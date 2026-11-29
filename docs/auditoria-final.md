@@ -20,4 +20,4 @@ Hecha sobre un **clon limpio** del repositorio (`git clone` → `npm install` �
 - `docker compose up`: el entorno no tenía Docker (escrito, no ejecutado).
 - Estado final de la regla FCC de revocación de consentimiento y horarios de Maryland: marcados **PENDIENTE: confirmar con cliente**.
 - Correo del autor: corregido en los 18 commits (fechas intactas); la configuración local del repo ya usa el real.
-- Prueba en macOS/Windows: el arranque sin Docker se probó en Linux (ARM64); `embedded-postgres` descarga el binario de la plataforma en `npm install`.
+- Windows no se probó. macOS (Apple Silicon, Node 26) sí: `npm install && npm run start:local` arrancó, y en el navegador se verificó el flujo completo (agente disponible → llamada simulada → oferta en tiempo real → aceptar → panel actualizado con latencias). Un primer intento falló solo porque se había entregado un `.pgdata` ajeno; el script ahora da un mensaje claro y `.pgdata` está en `.gitignore`.
