@@ -2,7 +2,11 @@
 import { startEmbeddedPostgres } from './embedded-pg.js';
 
 const port = Number(process.env.LOCAL_PG_PORT ?? 54329);
-const pg = await startEmbeddedPostgres({ port, dir: '.pgdata', persistent: true });
+const pg = await startEmbeddedPostgres({ port, dir: '.pgdata', persistent: true }).catch((e) => {
+  console.error('\nNo se pudo iniciar PostgreSQL embebido.', e ?? '');
+  console.error('Si .pgdata viene de otra máquina o de una ejecución interrumpida, bórrelo (rm -rf .pgdata) y reintente; si el puerto está ocupado use LOCAL_PG_PORT=54330.');
+  process.exit(1);
+});
 await pg.createDatabase('ecomfy');
 const { start } = await import('../src/main.js');
 const { seed } = await import('./seed.js');
