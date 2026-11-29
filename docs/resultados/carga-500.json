@@ -1,0 +1,136 @@
+{
+  "comando": "npm run loadtest -- --calls 500 --agents 100 --runs 3",
+  "env": {
+    "fecha": "2026-11-29T22:32:06.697Z",
+    "node": "v22.23.5",
+    "so": "Linux 6.8.0-149-generic arm64",
+    "cpu": "4x unknown",
+    "ramGB": 4.1,
+    "nota": "PostgreSQL embebido en la MISMA máquina que el generador de carga y el motor; pool de 30 conexiones; sin red real."
+  },
+  "results": [
+    {
+      "run": 1,
+      "postgres": "17.12",
+      "calls": 500,
+      "agents": 100,
+      "accepted": 500,
+      "msToIngestAll": 162,
+      "msToResolveAll": 1990,
+      "callsPerSecond": 251.3,
+      "byStatus": {
+        "COMPLETED": 500
+      },
+      "agentClaimsSent": 12664,
+      "wins": 500,
+      "alreadyTaken": 12164,
+      "otherClaimResults": 0,
+      "ingestLatencyMs": {
+        "p50": 134,
+        "p95": 157,
+        "p99": 159,
+        "max": 160
+      },
+      "assignmentMs": {
+        "n": 500,
+        "avg": 1080.738,
+        "p50": 1094.5,
+        "p95": 1791.05,
+        "p99": 1849.02
+      },
+      "dispatchLatencyMs": {
+        "n": 12664,
+        "avg": 1011.8597599494631,
+        "p50": 1016,
+        "p95": 1771,
+        "p99": 1844
+      },
+      "queue": {
+        "depth": 0,
+        "oldestAgeMs": 0
+      }
+    },
+    {
+      "run": 2,
+      "postgres": "17.12",
+      "calls": 500,
+      "agents": 100,
+      "accepted": 500,
+      "msToIngestAll": 126,
+      "msToResolveAll": 2055,
+      "callsPerSecond": 243.3,
+      "byStatus": {
+        "COMPLETED": 500
+      },
+      "agentClaimsSent": 13384,
+      "wins": 500,
+      "alreadyTaken": 12884,
+      "otherClaimResults": 0,
+      "ingestLatencyMs": {
+        "p50": 101,
+        "p95": 124,
+        "p99": 126,
+        "max": 126
+      },
+      "assignmentMs": {
+        "n": 500,
+        "avg": 1067.02,
+        "p50": 1068.5,
+        "p95": 1835.05,
+        "p99": 1910.09
+      },
+      "dispatchLatencyMs": {
+        "n": 13384,
+        "avg": 1013.6694560669456,
+        "p50": 1005,
+        "p95": 1831,
+        "p99": 1906
+      },
+      "queue": {
+        "depth": 0,
+        "oldestAgeMs": 0
+      }
+    },
+    {
+      "run": 3,
+      "postgres": "17.12",
+      "calls": 500,
+      "agents": 100,
+      "accepted": 500,
+      "msToIngestAll": 117,
+      "msToResolveAll": 1932,
+      "callsPerSecond": 258.8,
+      "byStatus": {
+        "COMPLETED": 500
+      },
+      "agentClaimsSent": 13323,
+      "wins": 500,
+      "alreadyTaken": 12823,
+      "otherClaimResults": 0,
+      "ingestLatencyMs": {
+        "p50": 91,
+        "p95": 113,
+        "p99": 115,
+        "max": 116
+      },
+      "assignmentMs": {
+        "n": 500,
+        "avg": 1025.782,
+        "p50": 995,
+        "p95": 1792.35,
+        "p99": 1866.06
+      },
+      "dispatchLatencyMs": {
+        "n": 13323,
+        "avg": 989.48615176762,
+        "p50": 991,
+        "p95": 1785,
+        "p99": 1862
+      },
+      "queue": {
+        "depth": 0,
+        "oldestAgeMs": 0
+      }
+    }
+  ]
+}
