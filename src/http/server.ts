@@ -29,6 +29,12 @@ const statusMap = { disponible: 'AVAILABLE', ocupado: 'BUSY', desconectado: 'DIS
 export async function buildServer(engine: Engine, cfg: AppConfig): Promise<FastifyInstance> {
   const app = Fastify({ logger: false, bodyLimit: 100_000 });
 
+  // Acepta POST sin cuerpo aunque el cliente envíe content-type JSON (claim/reject/end no llevan cuerpo)
+  app.addContentTypeParser('application/json', { parseAs: 'string' }, (_req, body, done) => {
+    if (!body) return done(null, {});
+    try { done(null, JSON.parse(body as string)); } catch (e: any) { e.statusCode = 400; done(e, undefined); }
+  });
+
   app.setErrorHandler((err: any, _req, reply) => {
     if (err instanceof DomainError) return reply.status(err.httpStatus).send({ error: err.code, message: err.message });
     if (err instanceof ZodError) return reply.status(400).send({ error: 'VALIDATION', issues: err.issues });
