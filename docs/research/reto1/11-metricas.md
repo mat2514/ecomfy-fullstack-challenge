@@ -6,7 +6,7 @@ Fecha: 2026-11-29. **No hay línea base verificada de Ecomfy**: ninguna cifra de
 |---|---|---|---|---|
 | M1 | **Tasa de intento** (lead intentado) | leads con ≥1 intento / leads recibidos | Dialer (CDR) + plataforma Ecomfy | Medir 2 semanas |
 | M2 | **Tasa de contestación** | llamadas contestadas / llamadas marcadas | CDR del dialer/telefonía (campo de estado de la llamada) | Medir |
-| M3 | **Tasa de contacto con humano** (la que se usa para "contactabilidad") | leads con ≥1 conversación ≥ X s con el prospecto / leads recibidos (X = 30 s como supuesto, ajustable) | CDR + duración + disposición del agente | **Línea base propuesta del 30 %**: M3 medida en las 4 semanas previas al cambio |
+| M3 | **Tasa de contacto con humano** (la que se usa para "contactabilidad") | leads con ≥1 conversación ≥ X s con el prospecto / leads recibidos (X = 30 s como supuesto, ajustable) | CDR + duración + disposición del agente | M3 medida en las 4 semanas previas al cambio; el objetivo de +30 % es **relativo a ese valor** (ver pregunta final del Reto 1) |
 | M4 | **Contactos por lead en N intentos** | leads contactados en ≤N intentos / leads | CDR | Medir |
 | M5 | **Speed-to-lead** | mediana y p90 de (primer intento − hora de recepción del lead) | Timestamp del lead (Ecomfy) y del primer CDR | Medir |
 | M6 | **Tasa de etiqueta spam** | números con etiqueta de spam/escam en ≥1 carrier / números activos | Monitoreo de reputación (proveedor) + prueba de llamadas reales entre carriers | Medir con muestra |

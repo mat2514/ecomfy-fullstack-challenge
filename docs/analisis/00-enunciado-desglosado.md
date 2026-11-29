@@ -179,7 +179,7 @@ Estado: `[ ]` pendiente, `[x]` cumplido y verificado. Se actualiza en cada itera
 | A1 | "Contesta" vs "acepta/reclama" | En el simulador, "contestar" = el agente acepta en el panel; se registra como `claim`. |
 | A2 | Si "rechazar" saca al agente de la llamada | Sí, solo para esa llamada; la llamada sigue sonando a los demás. Si todos rechazan, pasa a `NO_ANSWER` antes del timeout. |
 | A3 | Cuánto timbra | 30 s por defecto, configurable por `.env` (los tests usan reloj falso). |
-| A4 | Qué es "tiempo de conexión desde el proveedor simulado" | Latencia simulada entre el evento del proveedor y el ingreso en el sistema (`provider_connect_ms`, configurable). |
+| A4 | Qué es "tiempo de conexión desde el proveedor simulado" | Tiempo que tarda el proveedor simulado en conectar el audio entre la asignación y el evento `bridged` (`provider_connect_ms`, configurable). Además se mide aparte la latencia del webhook (recibido − ocurrido en el proveedor). |
 | A5 | Un agente en dos llamadas a la vez | No: un agente solo recibe una llamada simultánea (si está `AVAILABLE`). Al sonar pasa a reservado en memoria lógica, ver ADR. |
 | A6 | Elegibilidad | Campaña asociada + producto/vertical compatible + estado `AVAILABLE` + conectado por WebSocket. |
 | A7 | Autenticación | Fuera del alcance del MVP (se documenta como mejora de producción). |
