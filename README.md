@@ -73,7 +73,7 @@ En 3 corridas, el 100 % de las llamadas terminó `COMPLETED`, con 500 ganadores 
 **Límite de diseño que esta prueba deja ver:** con *ring-all* cada llamada reserva a todos los agentes libres elegibles mientras suena, así que el despacho de llamadas simultáneas se va serializando (la asignación p50 ronda 1 s con 500 llamadas a la vez). Es el costo de cumplir "suena a todos a la vez" con un agente que solo atiende una llamada.
 
 ## Stack y por qué
-Node 22 + TypeScript, Fastify, `pg` con SQL directo, `zod`, `ws`, React + Vite, Vitest, PostgreSQL 17. Justificación y alternativas descartadas en [ADR-001](docs/decisiones/ADR-001-stack.md). Decisiones clave: **PostgreSQL como única fuente de verdad** y **sin Redis** en el MVP ([ADR-002](docs/decisiones/ADR-002-postgres-fuente-de-verdad.md)): la exclusión mutua la da la base, no un bus; el bus es una interfaz (`EventBus`) lista para sustituirse por Redis/LISTEN-NOTIFY al escalar a varias instancias.
+Node 22 + TypeScript, Fastify, `pg` con SQL directo, `zod`, `ws`, React + Vite, Vitest, PostgreSQL 17. Justificación y alternativas descartadas en [ADR-001](docs/decisiones/ADR-001-stack.md). Decisiones clave: **PostgreSQL como única fuente de verdad** y **sin Redis** en el MVP ([ADR-002](docs/decisiones/ADR-002-persistencia-y-redis.md)): la exclusión mutua la da la base, no un bus; el bus es una interfaz (`EventBus`) lista para sustituirse por Redis/LISTEN-NOTIFY al escalar a varias instancias.
 
 ## API (resumen)
 | Método y ruta | Qué hace |

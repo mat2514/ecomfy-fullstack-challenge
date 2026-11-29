@@ -41,3 +41,10 @@ Para duraciones se usan relojes monotónicos del proceso (`process.hrtime`) en e
 
 ## Optimización (cómo se mejoraría la distribución)
 Medir primero con estas marcas; actuar sobre el mayor tramo: (1) elegibles en una sola consulta con índices por campaña/producto, (2) enviar notificaciones en paralelo (no secuencial), (3) persistir eventos en lote tras el despacho, (4) reducir viajes a la base fusionando reserva y lectura, (5) conexiones WS cercanas al servidor. Cada cambio se valida contra p95 antes/después.
+
+## Implementación real: desviaciones respecto al diseño (honestidad)
+- **Reloj:** las marcas las toma el `Clock` inyectado del motor (reloj del proceso), no `clock_timestamp()` de PostgreSQL; así las pruebas con reloj manual son deterministas. En una sola instancia es coherente; con varias habría que unificar la fuente.
+- **t2** se guarda con el valor de t1 en el evento `call.received` (ambas ocurren dentro de la misma transacción de ingesta; la latencia entre ellas es de microsegundos y no se mide por separado).
+- **t4 `notified_at`** es el instante en que el motor decide notificar (dentro de la transacción de despacho, antes del commit), **no** el instante posterior a `ws.send`. La difusión real ocurre justo después del commit; la diferencia es el tiempo de commit más el envío. Para medir el envío real se usa t5 (`acked_at`, `notify_to_ack_ms`).
+- **t6** se registra por autocommit antes de la transacción del claim, para que no dependa de que el claim gane.
+- **No implementado:** la métrica "errores de transacción/reintentos" (los reintentos por 40P01/40001 existen en `tx()` pero no se cuentan). Queda como mejora.
