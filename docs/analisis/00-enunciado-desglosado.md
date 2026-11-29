@@ -150,25 +150,25 @@ Estado: `[ ]` pendiente, `[x]` cumplido y verificado. Se actualiza en cada itera
 
 | Requisito(s) | Dónde se cumple | Estado |
 |---|---|---|
-| R1-R11, R12-R22 | `docs/reto1-estrategia-contactabilidad.md` (+ `docs/research/reto1/*`) | [ ] |
-| R23 | Última sección del mismo documento | [ ] |
-| R24, R25 | `src/` (motor) + `src/providers/simulator` | [ ] |
-| R26-R30 | `src/modules/agents`, UI `web/` (Agentes) | [ ] |
-| R31, R32 | `src/modules/calls`, endpoint simulador | [ ] |
-| R33-R39 | `src/engine/dispatch`, tabla `call_events` | [ ] |
-| R40-R43 | `docs/decisiones/ADR-003-ciclo-de-vida.md` + código + pruebas | [ ] |
-| R44-R49, T1 | `src/engine/claim` (UPDATE atómico), `test/concurrency.*` | [ ] |
-| R50-R54 | `web/` Panel + `/api/metrics` | [ ] |
-| R55-R64 | `docs/decisiones/*`, `docs/arquitectura.md` | [ ] |
-| T2 | `scripts/loadtest.*`, `docs/resultados/` | [ ] |
-| T3 | `test/disconnect.*` + ADR-003 | [ ] |
-| T4 | `docs/latencia.md`, marcas de tiempo en `call_events`/`dispatch_attempts` | [ ] |
-| T5 | `test/webhook-idempotency.*` | [ ] |
-| T6 | `test/no-agents.*` + ADR-003 | [ ] |
-| E2, E12 | `README.md`, `docker-compose.yml`, `.env.example` | [ ] |
-| E5 | `docs/arquitectura.md` + `docs/arquitectura.svg` | [ ] |
-| E7-E11 | `docs/documentacion-tecnica.md` | [ ] |
-| E13 | Historial git | [ ] |
+| R1-R11, R12-R22 | `docs/reto1-estrategia-contactabilidad.md` (+ PDF, + `docs/research/reto1/*`) | [x] |
+| R23 | §13 (última sección) del mismo documento, ≈400 palabras, métrica base M3 | [x] |
+| R24, R25 | `src/engine/dispatch.ts`, `src/providers/simulator/simulator.ts` | [x] |
+| R26-R30 | `src/engine/agents.ts`, `src/http/server.ts`, `web/src/AgentsAdmin.jsx` | [x] |
+| R31, R32 | `src/engine/dispatch.ts` (`ingestProviderEvent`), `POST /api/simulate/call`, tabla `calls` | [x] |
+| R33-R39 | `src/engine/dispatch.ts`, `claims.ts`, `src/realtime/gateway.ts`, tabla `call_events` | [x] |
+| R40-R43 | `docs/decisiones/ADR-003-ciclo-de-vida.md`, `src/engine/engine.ts` (sweeper), `test/lifecycle.test.ts` | [x] |
+| R44-R49, T1 | `src/engine/claims.ts` (UPDATE atómico), `001_init.sql` (índice único), `test/concurrency.test.ts` | [x] |
+| R50-R54 | `web/src/Dashboard.jsx`, `src/engine/metrics.ts`, `GET /api/metrics`, README "Métricas del panel" | [x] |
+| R55-R64 | `docs/decisiones/*`, `docs/arquitectura.md`, `docs/documentacion-tecnica.md` | [x] |
+| T2 | `scripts/loadtest.ts`, `test/load.test.ts`, `docs/resultados/carga-500.md` | [x] |
+| T3 | `test/lifecycle.test.ts` (escenario 3), `documentacion-tecnica.md` §3 | [x] |
+| T4 | `test/latency.test.ts`, ADR-008 (+ desviaciones), `documentacion-tecnica.md` §4 | [x] |
+| T5 | `test/webhooks.test.ts`, ADR-007 | [x] |
+| T6 | `test/lifecycle.test.ts` (escenario 6), `documentacion-tecnica.md` §6 | [x] |
+| E2, E12 | `README.md`, `docker-compose.yml` (no ejecutado), `.env.example`; verificado en Fase H | [ ] |
+| E5 | `docs/arquitectura.md` + `docs/arquitectura.svg` | [x] |
+| E7-E11 | `README.md` + `docs/documentacion-tecnica.md` | [x] |
+| E13 | Historial git (commits por unidad, con trailers) | [x] |
 | D1-D8 | `docs/defensa/*` | [ ] |
 | C1-C5, I1-I10 | Revisión transversal en Fase H | [ ] |
 
@@ -177,11 +177,11 @@ Estado: `[ ]` pendiente, `[x]` cumplido y verificado. Se actualiza en cada itera
 | # | Ambigüedad | Supuesto |
 |---|---|---|
 | A1 | "Contesta" vs "acepta/reclama" | En el simulador, "contestar" = el agente acepta en el panel; se registra como `claim`. |
-| A2 | Si "rechazar" saca al agente de la llamada | Sí, solo para esa llamada; la llamada sigue sonando a los demás. Si todos rechazan, pasa a `NO_ANSWER` antes del timeout. |
+| A2 | Si "rechazar" saca al agente de la llamada | Sí, solo para esa llamada; la llamada sigue sonando a los demás. Si todos rechazan, la llamada vuelve a `QUEUED` (sin reofrecerse a quien rechazó) y vence como `NO_ANSWER` si nadie la toma. |
 | A3 | Cuánto timbra | 30 s por defecto, configurable por `.env` (los tests usan reloj falso). |
 | A4 | Qué es "tiempo de conexión desde el proveedor simulado" | Tiempo que tarda el proveedor simulado en conectar el audio entre la asignación y el evento `bridged` (`provider_connect_ms`, configurable). Además se mide aparte la latencia del webhook (recibido − ocurrido en el proveedor). |
 | A5 | Un agente en dos llamadas a la vez | No: un agente solo recibe una llamada simultánea (si está `AVAILABLE`). Al sonar pasa a reservado en memoria lógica, ver ADR. |
-| A6 | Elegibilidad | Campaña asociada + producto/vertical compatible + estado `AVAILABLE` + conectado por WebSocket. |
+| A6 | Elegibilidad | Campaña asociada + producto/vertical compatible + estado `AVAILABLE`. (Un agente cuyo WebSocket se cae sigue `AVAILABLE` durante la gracia de 5 s; si no reconecta pasa a `DISCONNECTED` y se le cancelan los intentos.) |
 | A7 | Autenticación | Fuera del alcance del MVP (se documenta como mejora de producción). |
 | A8 | "Dashboard de agentes" | Vista de agente (simula una softphone): ve llamadas entrantes y pulsa aceptar/rechazar; además hay un panel de monitoreo global. |
 | A9 | Qué pasa con llamadas encoladas sin agentes | Cola con tiempo máximo (por defecto 20 s) y luego `NO_ANSWER` con propuesta de callback (no se implementa telefonía de callback). |
