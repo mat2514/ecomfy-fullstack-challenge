@@ -17,6 +17,7 @@ export async function startEmbeddedPostgres(opts: { port: number; dir?: string; 
   const pg = new EmbeddedPostgres({
     databaseDir: dir, user: 'postgres', password: 'postgres', port: opts.port,
     persistent: opts.persistent ?? false,
+    onLog: () => {}, onError: (e) => { if (process.env.PG_VERBOSE) console.error(e); },
     postgresFlags: ['-c', 'max_connections=300', '-c', 'fsync=off', '-c', 'synchronous_commit=off', '-c', 'full_page_writes=off'],
   });
   if (fresh) await pg.initialise();
