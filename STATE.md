@@ -13,8 +13,8 @@
 
 ## Fases
 - [x] Fase A: desglose, matriz, ambigüedades, priorización (GATE A)
-- [ ] Fase B: investigación
-- [ ] Fase C: diseño/ADR
+- [x] Fase B: investigación (GATE B)
+- [x] Fase C: diseño/ADR (GATE C)
 - [ ] Fase D: implementación
 - [ ] Fase E: pruebas y carga
 - [ ] Fase F: documentos
@@ -22,4 +22,6 @@
 - [ ] Fase H: auditoría
 
 ## Qué falló / aprendido
-- (vacío)
+- device_bash: git necesitó permiso de borrado (concedido). Locks viejos eliminados.
+- Decisión clave: asignación única con UPDATE condicional en PG (ADR-004); Redis fuera (ADR-002).
+- Pendiente de verificar: estado final de la regla FCC de revocación (R&O de sep-2026) y horarios de Maryland (fuentes en conflicto).
