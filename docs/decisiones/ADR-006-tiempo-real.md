@@ -7,7 +7,7 @@
 - Dos tipos de cliente: `agent` (`/ws?agentId=`) recibe solo lo suyo, y `monitor` (`/ws?role=monitor`) recibe todo.
 - Mensaje: `{ seq, type, ts, data }`. `seq` = id de `call_events` (monotónico).
 - **Heartbeat**: ping del servidor cada `WS_PING_INTERVAL_MS` (10 s); sin pong en 2 intervalos → conexión caída.
-- **Recuperación**: el cliente envía `{type:'resume', lastSeq}`; el servidor responde con los eventos posteriores desde la base y un `snapshot`.
+- **Recuperación**: no hay replay: al conectar o reconectar el servidor envía un `snapshot` (estado del agente + ofertas vigentes; para el panel, llamadas, agentes y métricas). Los eventos llevan `seq` (id de `call_events`) como referencia de orden, no como cursor de replay. Simplificación deliberada del MVP.
 - **Ack**: el cliente confirma recepción de `call.ringing` con `{type:'ack', callId}` (marca `acked_at`, insumo de latencias).
 - **Contrapresión**: el monitor recibe métricas agregadas con `throttle` (≤ 4/s) para no inundarse con 500 llamadas.
 

@@ -15,7 +15,7 @@ flowchart LR
   subgraph API["API Node/TS (Fastify)"]
     REST["REST: agentes, llamadas,<br/>claim/reject/end, métricas"]
     WH["Webhook de proveedor<br/>POST /api/webhooks/:provider"]
-    WS["Gateway WebSocket (ws)<br/>heartbeat, resume, ack"]
+    WS["Gateway WebSocket (ws)<br/>heartbeat, snapshot al conectar, ack"]
     ENG["Motor de distribución<br/>(dominio)"]
     SW["Sweeper de timeouts<br/>(SQL atómico)"]
     BUS["EventBus (en proceso)<br/>propuesta: Redis/NOTIFY"]
@@ -179,7 +179,7 @@ Servidor → cliente: `{seq, type, ts, data}`
 | `agent.updated` | monitor | agente con estado y contadores |
 | `metrics` | monitor (≤ 4/s) | métricas agregadas |
 
-Cliente → servidor: `{type:'ack', callId}`, `{type:'resume', lastSeq}`, `{type:'pong'}`.
+Cliente → servidor: `{type:'ack', callId}` (el pong del heartbeat lo contesta el protocolo WS). **No hay `resume`/replay**: al reconectar el servidor envía un `snapshot` con el estado real del agente y sus ofertas vigentes.
 
 ## 6. Garantías y límites
 - **Fuente de verdad**: PostgreSQL. La memoria solo contiene conexiones WS y temporizadores de gracia, reconstruibles.
@@ -199,10 +199,10 @@ Intenté romper el diseño buscando carreras; cada objeción y su resolución:
 | 6 | Rechazo y reclamo de otros a la vez | El rechazo es `UPDATE dispatch_attempts ... WHERE state='RINGING'`; cuenta de intentos activos se recalcula en la misma transacción |
 | 7 | Webhook duplicado simultáneo | UNIQUE; el segundo espera el commit y obtiene 0 filas |
 | 8 | Reinicio del servidor con llamadas sonando | Plazos en la base; sweeper al arrancar; agentes sin socket → `DISCONNECTED` |
-| 9 | Pérdida de evento WS tras commit | `resume(lastSeq)` + snapshot. Limitación conocida: ids de `call_events` pueden confirmarse fuera de orden entre transacciones concurrentes; por eso el snapshot es la referencia final y los eventos son avisos |
+| 9 | Pérdida de evento WS tras commit | Snapshot al reconectar (estado real + ofertas vigentes desde la base); no hay replay de eventos. El panel además recibe un `update` con el estado de las filas afectadas, no solo avisos. Limitación: un aviso perdido por un corte breve se recupera solo al reconectar |
 | 10 | Cola: ¿a qué llamada se asigna un agente que queda libre? | FIFO por `received_at`; la selección usa `FOR UPDATE SKIP LOCKED` (aquí sí es el uso correcto: varios consumidores de una cola) y luego la reserva condicional |
 | 11 | Agente con dos pestañas | Una conexión por agente: la nueva reemplaza a la anterior (la anterior recibe cierre `4001`) |
-| 12 | Relojes | Plazos se evalúan con `now()` de PostgreSQL |
+| 12 | Relojes | Plazos y marcas de tiempo usan el `Clock` inyectado en el motor (en producción, el reloj del servidor con NTP); permite pruebas deterministas con reloj manual. Con varias instancias habría que unificar la fuente de hora (p. ej. `now()` de PostgreSQL) — propuesta, no implementado |
 | 13 | Entradas maliciosas | Validación con esquemas, límites de tamaño y de tasa en simulador, sin ejecutar SQL dinámico (consultas parametrizadas) |
 
 Quedan sin resolver y documentados como limitaciones: ordenamiento total de eventos WS, reasignación tras caída posterior a aceptar, y multi-instancia real (solo diseñada).
