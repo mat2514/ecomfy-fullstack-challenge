@@ -165,12 +165,12 @@ Estado: `[ ]` pendiente, `[x]` cumplido y verificado. Se actualiza en cada itera
 | T4 | `test/latency.test.ts`, ADR-008 (+ desviaciones), `documentacion-tecnica.md` §4 | [x] |
 | T5 | `test/webhooks.test.ts`, ADR-007 | [x] |
 | T6 | `test/lifecycle.test.ts` (escenario 6), `documentacion-tecnica.md` §6 | [x] |
-| E2, E12 | `README.md`, `docker-compose.yml` (no ejecutado), `.env.example`; verificado en Fase H | [ ] |
+| E2, E12 | `README.md`, `docker-compose.yml` (no ejecutado), `.env.example`; verificado en Fase H (`docs/auditoria-final.md`) | [x] |
 | E5 | `docs/arquitectura.md` + `docs/arquitectura.svg` | [x] |
 | E7-E11 | `README.md` + `docs/documentacion-tecnica.md` | [x] |
 | E13 | Historial git (commits por unidad, con trailers) | [x] |
-| D1-D8 | `docs/defensa/*` | [ ] |
-| C1-C5, I1-I10 | Revisión transversal en Fase H | [ ] |
+| D1-D8 | `docs/defensa/*` | [x] |
+| C1-C5, I1-I10 | Revisión transversal en Fase H | [x] |
 
 ## 3. Ambigüedades y supuesto elegido
 

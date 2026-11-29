@@ -17,9 +17,9 @@
 - [x] Fase C: diseño/ADR (GATE C)
 - [x] Fase D: implementación (motor, API, WS, simulador, panel React, scripts, Docker) — verificada E2E con 3 agentes WS
 - [x] Fase E: 22 pruebas; suite 10/10 corridas OK (docs/resultados/repeticion-suite.md); carga 500 en docs/resultados/carga-500.md
-- [ ] Fase F: documentos
-- [ ] Fase G: defensa
-- [ ] Fase H: auditoría
+- [x] Fase F: documentos
+- [x] Fase G: defensa
+- [x] Fase H: auditoría
 
 ## Qué falló / aprendido
 - device_bash: git necesitó permiso de borrado (concedido). Locks viejos eliminados.
@@ -31,3 +31,4 @@
 - Carga 500 llamadas/100 agentes: ~2 s, 0 duplicados (docs/resultados/carga-500.md). Ring-all serializa el despacho: cada llamada reserva a todos los agentes libres (límite de diseño a documentar).
 - PENDIENTE F: corregir arquitectura.md (Clock inyectado vs now() de PG; snapshot al conectar vs resume/lastSeq), matriz de trazabilidad, README, reto 1.
 - Fallo intermitente hallado en la repetición (corrida 9/10): error 57P01 no capturado del pool al hacer DROP DATABASE FORCE -> manejador 'error' en createPool. Tras el arreglo 12 + 10 corridas OK.
+- FASES A-H COMPLETAS. Auditoría en docs/auditoria-final.md. Pendientes declarados: Docker no ejecutado; 2 puntos regulatorios; email git placeholder.
