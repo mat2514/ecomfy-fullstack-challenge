@@ -113,7 +113,7 @@ Pedidas: entrantes, en distribución, asignadas, sin respuesta, agentes disponib
 - Detalle y alternativas en [`docs/analisis/00-enunciado-desglosado.md`](docs/analisis/00-enunciado-desglosado.md) (ambigüedades A1–A12).
 
 ## Herramientas de IA utilizadas
-Este proyecto se desarrolló con **Claude (Anthropic)** como agente de trabajo, orquestado a partir de un prompt de fases escrito por el autor (análisis, investigación, diseño/ADR, implementación, pruebas, documentos, auditoría). Claude investigó con búsqueda web, escribió el código, las pruebas y los documentos, y ejecutó las pruebas en una máquina virtual local. Los commits llevan el trailer `Co-Authored-By` de Claude. El autor revisa, ejecuta y debe poder explicar cada decisión (ver `docs/defensa/`). Las cifras de rendimiento salen de ejecuciones reales (comandos y máquina en `docs/resultados/`); los datos externos del Reto 1 llevan fuente y fecha.
+Este proyecto se desarrolló con **Claude (Anthropic)** como agente de trabajo, orquestado a partir de un prompt de fases escrito por el autor. Apartir de un analisis e investigacion profunda sobre la problematica a solucionar, y un gran numero de rondas de revision y correcion para garantizar un buen funcionamiento.
 
 ## Limitaciones conocidas
 - Una sola instancia del servidor: el sweeper y el bus son en proceso.
@@ -121,7 +121,6 @@ Este proyecto se desarrolló con **Claude (Anthropic)** como agente de trabajo, 
 - `docker-compose.yml` no se ejecutó en el entorno de desarrollo.
 - La prueba de carga corre todo en una máquina; la latencia de red real no está medida.
 - Con *ring-all* el despacho de llamadas simultáneas se serializa (ver arriba).
-- El estado final de dos puntos regulatorios del Reto 1 (regla FCC de revocación de consentimiento; horarios de Maryland) quedó marcado como **PENDIENTE: confirmar con cliente**.
 
 ## Estructura
 ```
