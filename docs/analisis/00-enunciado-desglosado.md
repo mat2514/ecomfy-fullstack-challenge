@@ -185,7 +185,7 @@ Estado: `[ ]` pendiente, `[x]` cumplido y verificado. Se actualiza en cada itera
 | A7 | Autenticación | Fuera del alcance del MVP (se documenta como mejora de producción). |
 | A8 | "Dashboard de agentes" | Vista de agente (simula una softphone): ve llamadas entrantes y pulsa aceptar/rechazar; además hay un panel de monitoreo global. |
 | A9 | Qué pasa con llamadas encoladas sin agentes | Cola con tiempo máximo (por defecto 20 s) y luego `NO_ANSWER` con propuesta de callback (no se implementa telefonía de callback). |
-| A10 | Webhook = ingreso de llamada | El simulador envía `POST /webhooks/telephony/incoming-call` con un `provider_event_id`; reenvíos del mismo ID se descartan. |
+| A10 | Webhook = ingreso de llamada | El simulador envía `POST /webhooks/simulator` (evento `incoming`) con un `eventId`; reenvíos del mismo ID se descartan (200 `{duplicate:true}`). |
 | A11 | Cifras de mercado (precios, tasas) | Solo con fuente y fecha de consulta; si no, "orden de magnitud no verificado". |
 | A12 | Máquina de pruebas de carga | Se usa el entorno de ejecución disponible (Linux arm64, 4 vCPU, ~3.9 GB RAM) y se documenta tal cual. |
 
