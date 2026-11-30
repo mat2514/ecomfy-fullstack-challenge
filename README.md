@@ -9,8 +9,6 @@ Autor: Matías Palacio Gómez. Idioma de documentación: español; identificador
 | Arquitectura y diagramas | [`docs/arquitectura.md`](docs/arquitectura.md), [`docs/arquitectura.svg`](docs/arquitectura.svg) |
 | Decisiones técnicas (ADR) | [`docs/decisiones/`](docs/decisiones) |
 | Resultados medidos (carga, repeticiones) | [`docs/resultados/`](docs/resultados) |
-| Investigación con fuentes | [`docs/research/`](docs/research) |
-| Guía para defender la entrega | [`docs/defensa/`](docs/defensa) |
 
 ## Qué hace el Reto 2
 
@@ -110,10 +108,9 @@ Pedidas: entrantes, en distribución, asignadas, sin respuesta, agentes disponib
 - El plazo de timbre (30 s), la espera máxima en cola (20 s), la gracia de desconexión (5 s), la gracia tras aceptar (15 s) y el wrap-up (3 s) son valores por defecto razonables, configurables; no vienen del enunciado.
 - La llamada que nadie contesta o abandona queda marcada `needs_callback` (devolver la llamada); no hay lógica de devolución automática.
 - Sin autenticación: el `agentId` en la URL identifica al agente. Es una simplificación explícita del MVP.
-- Detalle y alternativas en [`docs/analisis/00-enunciado-desglosado.md`](docs/analisis/00-enunciado-desglosado.md) (ambigüedades A1–A12).
 
 ## Herramientas de IA utilizadas
-Este proyecto se desarrolló con **Claude (Anthropic)** como agente de trabajo, orquestado a partir de un prompt de fases escrito por el autor. Apartir de un analisis e investigacion profunda sobre la problematica a solucionar, y un gran numero de rondas de revision y correcion para garantizar un buen funcionamiento.
+Este proyecto se desarrolló con **Claude (Anthropic)** como agente de trabajo, orquestado a partir de un prompt de fases escrito por el autor. A partir de un análisis e investigación profunda sobre la problemática a solucionar, y un gran número de rondas de revisión y corrección para garantizar un buen funcionamiento.
 
 ## Limitaciones conocidas
 - Una sola instancia del servidor: el sweeper y el bus son en proceso.
@@ -128,5 +125,5 @@ src/            motor (engine/), dominio, db (migraciones SQL), realtime (gatewa
 web/            panel React (Vite)
 test/           pruebas (Vitest) y helpers (arnés, invariantes, carga)
 scripts/        local (PG embebido), seed, loadtest, repeat-tests
-docs/           reto1, arquitectura, ADR, análisis, investigación, resultados, defensa
+docs/           reto1, arquitectura, ADR, resultados
 ```

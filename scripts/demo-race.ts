@@ -1,5 +1,5 @@
 /**
- * Demo para la defensa (D4): N agentes reclaman LA MISMA llamada a la vez contra un servidor en marcha.
+ * Demo: N agentes reclaman LA MISMA llamada a la vez contra un servidor en marcha.
  * Uso: npm run demo:race [-- --base http://localhost:3000 --agents 5 --rounds 3]
  * Requiere el servidor activo (npm run start:local) con agentes de demo (seed).
  */

@@ -2,7 +2,7 @@
 
 **Autor:** Matías Palacio Gómez · **Fecha de investigación:** 29-nov-2026 · **Estado:** documento técnico, no presentación comercial.
 
-Convenciones: **[F]** dato con fuente citada (URL) · **[H]** hipótesis propia que se debe validar con datos de Ecomfy · **[CG]** conocimiento general no verificado aquí · **PENDIENTE: confirmar con cliente** = decisión que no se puede cerrar sin información de Ecomfy. Los precios son de páginas públicas consultadas en la fecha indicada y cambian; los de comparadores de terceros se marcan como secundarios. Donde no hay fuente: *orden de magnitud no verificado*. No soy abogado; lo regulatorio debe revisarlo el equipo legal de Ecomfy.
+Convenciones: **[F]** dato con fuente citada (URL) · **[H]** hipótesis propia que se debe validar con datos de Ecomfy · **[CG]** conocimiento general no verificado aquí · **por confirmar con Ecomfy** = decisión que no se puede cerrar sin información de Ecomfy. Los precios son de páginas públicas consultadas en la fecha indicada y cambian; los de comparadores de terceros se marcan como secundarios. Donde no hay fuente: *orden de magnitud no verificado*. No soy abogado; lo regulatorio debe revisarlo el equipo legal de Ecomfy.
 
 ## 0. Resumen
 
@@ -24,7 +24,7 @@ Convenciones: **[F]** dato con fuente citada (URL) · **[H]** hipótesis propia 
 
 ## 2. Diagnóstico: causas principales (pregunta 1)
 
-Causas agrupadas; el detalle y las fuentes están en `docs/research/reto1/08-causas-contactabilidad.md`.
+Causas agrupadas.
 
 **A. Identidad y reputación del número**
 
@@ -59,7 +59,7 @@ Se descompone el embudo y se corta por dimensiones. Un lead "no contactado" pued
 |---|---|---|
 | Intentos tardíos o ausentes | Entrega lenta, dialer saturado, lead mal priorizado | Mediana y p90 de (primer intento − recepción del lead) por agente y por hora |
 | Contestación baja solo en un operador o con un número concreto | Etiqueta de spam o analítica de ese operador | **Llamadas de prueba reales** desde cada número hacia teléfonos de los 3 grandes operadores; captura de la pantalla de llamada (etiqueta/nombre). Complementa con monitoreo de reputación del proveedor |
-| Contestación baja con atestación B/C | Proveedor de telefonía firma bajo | Leer atestación en el CDR del proveedor (campo y disponibilidad: **PENDIENTE: confirmar con cliente** qué proveedor usan los agentes) |
+| Contestación baja con atestación B/C | Proveedor de telefonía firma bajo | Leer atestación en el CDR del proveedor (campo y disponibilidad: **por confirmar con Ecomfy** qué proveedor usan los agentes) |
 | Caída en ciertas horas o estados | Horario/zona mal elegidos | Tasa de contestación por hora local del prospecto y por estado |
 | Contestación decente pero conversaciones cortas | Desconfianza, guion, o llamadas que cuelgan al oír silencio (abandono del dialer) | Distribución de duración; tasa de abandono por campaña |
 | Muchos leads sin ningún "ring" | Teléfono inválido o desconectado | Lookup de línea sobre una muestra (tipo, activa) y comparar con resultado |
@@ -77,7 +77,7 @@ Método: (1) instrumentar y reunir 2 semanas de datos; (2) cortar el embudo por 
 | Registro gratuito de números (Free Caller Registry / Hiya) y atestación A | Causa A | Gratis el registro; telefonía con atestación A | Baja | Ninguno | **Fase 2** |
 | Monitoreo de reputación de números | Causa A, detección temprana | Sin precio verificado → *orden de magnitud no verificado* | Media | Ninguno | **Fase 2** (RFI a proveedores) |
 | Branded calling (nombre/logo en pantalla) | Causa A: reconocimiento | ~US$0.12–0.14 por llamada de marca (Twilio / Hiya PAYG, fuentes en §7) | Media (integración + vetting de marca) | Voluntario hoy; posible expectativa futura | **Piloto A/B acotado**, no despliegue general |
-| SMS previo a la llamada | Reconocimiento y canal alterno | ~US$0.004–0.008 por segmento + cargos de operadora | Media | **Alto**: solo con consentimiento escrito documentado y baja con STOP | **Solo si hay evidencia de consentimiento por lead**; PENDIENTE: confirmar con cliente |
+| SMS previo a la llamada | Reconocimiento y canal alterno | ~US$0.004–0.008 por segmento + cargos de operadora | Media | **Alto**: solo con consentimiento escrito documentado y baja con STOP | **Solo si hay evidencia de consentimiento por lead**; por confirmar con Ecomfy |
 | Callback entrante enrutado (el prospecto devuelve la llamada) | Prospecto que no contesta pero sí devolvería | Número entrante ~US$1.15/mes + US$0.0085/min (Twilio) | Baja: reutiliza el motor del Reto 2 | Bajo | **Fase 2** |
 | IA de priorización y mejor momento de contacto | Causas B y C | *orden de magnitud no verificado* | Alta (necesita datos históricos) | Medio (sesgos, uso de datos personales) | **Fase 3**, solo con ≥ varios meses de datos propios |
 | Cambiar de dialer / construir uno propio | Causa B | *orden de magnitud no verificado* | Muy alta | Alto | **No recomendado** ahora |
@@ -112,7 +112,7 @@ Componentes y responsabilidad:
 5. **Callback entrante.** Número de retorno en el mensaje de voz o SMS permitido; la llamada entra al motor de distribución del Reto 2 (ring-all, asignación única) y queda medida como contacto.
 6. **Panel y A/B.** Embudo por operador, número, hora, estado, fuente y agente; experimentos con asignación aleatoria y guardarraíles (§8).
 
-**Viabilidad:** alta para 1, 2, 3 y 5 (tecnología conocida, sin dependencias exóticas); media para 4 (depende del proveedor de reputación elegido); la parte de branded calling depende del vetting de marca del proveedor y de la contratación de los agentes. **Riesgo principal:** que los CDR no estén disponibles en formato usable (PENDIENTE: confirmar con cliente, §10).
+**Viabilidad:** alta para 1, 2, 3 y 5 (tecnología conocida, sin dependencias exóticas); media para 4 (depende del proveedor de reputación elegido); la parte de branded calling depende del vetting de marca del proveedor y de la contratación de los agentes. **Riesgo principal:** que los CDR no estén disponibles en formato usable (por confirmar con Ecomfy, §10).
 
 ## 6. Cómo ayudar a los agentes (pregunta 4)
 
@@ -125,7 +125,7 @@ Componentes y responsabilidad:
 
 ## 7. Servicios, APIs y proveedores, con costo (pregunta 5)
 
-Consulta de precios: **29-nov-2026**. Nada se contrata en esta prueba; es un estudio de mercado. Detalle en `docs/research/reto1/09-proveedores-y-precios.md`.
+Consulta de precios: **29-nov-2026**. Nada se contrata en esta prueba; es un estudio de mercado.
 
 | Servicio | Uso en la propuesta | Precio publicado | Fuente |
 |---|---|---|---|
@@ -169,7 +169,7 @@ Aritmética a la vista, **ilustrativa y no una predicción**: 5,000 llamadas de 
 
 - **Qué se vende:** "contactabilidad como servicio" dentro de la plataforma: validación y planificación de leads, panel de contacto por agente, alertas de reputación y callback entrante. El cumplimiento (ventanas, DNC, consentimiento) es parte del valor, no un extra.
 - **Cómo se integra:** adaptadores por dialer/proveedor detrás de una interfaz común; el agente conecta su dialer una vez y ve el panel. Multi-inquilino desde el diseño (datos separados por agente/cuenta).
-- **Empaquetado (hipótesis, no precios):** nivel básico (validación + planificador + panel), nivel con reputación y callback, y complementos medidos por uso (branded calling y SMS, que tienen costo variable por llamada o mensaje, ver §7). **PENDIENTE: confirmar con cliente** el modelo de precios y quién absorbe el costo variable.
+- **Empaquetado (hipótesis, no precios):** nivel básico (validación + planificador + panel), nivel con reputación y callback, y complementos medidos por uso (branded calling y SMS, que tienen costo variable por llamada o mensaje, ver §7). **por confirmar con Ecomfy** el modelo de precios y quién absorbe el costo variable.
 - **Cómo se demuestra valor:** el A/B (§8) es el propio argumento comercial: se mide M3 con y sin la capa, junto con conversión, por cuenta.
 - **Riesgos de producto:** dependencia de proveedores externos, cambios regulatorios y que el agente use mal la herramienta; por eso la capa impone límites (reintentos, ventanas) en vez de solo recomendarlos.
 
@@ -196,10 +196,10 @@ Aritmética a la vista, **ilustrativa y no una predicción**: 5,000 llamadas de 
 
 | Tema | Estado | Qué hago en el diseño |
 |---|---|---|
-| Horario | Federal 8:00–21:00 hora local del receptor [F: https://www.govinfo.gov/content/pkg/GOVPUB-FT-PURL-gpo19131/pdf/GOVPUB-FT-PURL-gpo19131.pdf]. Florida y Oklahoma más estrictos (8–20 h); Florida limita a 3 llamadas por número en 24 h [fuentes secundarias: https://www.leadgen-economy.com/blog/state-mini-tcpa-laws-ftsa-otsa/ ; https://manatt.com/Insights/Newsletters/TCPA-Connect/State-Mini-TCPA-Telemarketing-Laws-Continue-to-P]. Maryland: **fuentes en conflicto** | Hora local del prospecto y ventana más restrictiva; Maryland **PENDIENTE: confirmar con cliente/asesor legal** |
+| Horario | Federal 8:00–21:00 hora local del receptor [F: https://www.govinfo.gov/content/pkg/GOVPUB-FT-PURL-gpo19131/pdf/GOVPUB-FT-PURL-gpo19131.pdf]. Florida y Oklahoma más estrictos (8–20 h); Florida limita a 3 llamadas por número en 24 h [fuentes secundarias: https://www.leadgen-economy.com/blog/state-mini-tcpa-laws-ftsa-otsa/ ; https://manatt.com/Insights/Newsletters/TCPA-Connect/State-Mini-TCPA-Telemarketing-Laws-Continue-to-P]. Maryland: **fuentes en conflicto** | Hora local del prospecto y ventana más restrictiva; Maryland **por confirmar con Ecomfy/asesor legal** |
 | Do Not Call | Consultar el registro nacional cada 31 días [F: FTC, enlace anterior]; existen listas estatales e internas | Scrub antes de cada intento y lista de supresión propia |
 | Consentimiento "uno a uno" (FCC 2023) | Anulado por el 11.º Circuito el 24-ene-2025 [F: https://www.mofo.com/resources/insights/250130-eleventh-circuit-vacates-fcc-s-tcpa-one-to-one-consent-rule] | No es obligación vigente, pero el riesgo litigioso persiste: guardar evidencia específica por lead y marca |
-| Revocación de consentimiento | Palabras clave de baja y plazo de 10 días hábiles vigentes desde 11-abr-2025; la parte "revocar todo" se aplazó hasta 31-ene-2027 [F: https://docs.fcc.gov/public/attachments/DA-26-12A1.pdf]. Troutman (17-sep-2026) reporta un proyecto de Report & Order que cambiaría el marco, sin votación final en el artículo [F: https://www.troutman.com/insights/fcc-revises-tcpa-revocation-of-consent-rules-that-were-set-to-go-into-effect-in-january/] | STOP universal propagado a todos los canales por defecto; **PENDIENTE: confirmar con cliente/asesor legal** el estado final antes de producción |
+| Revocación de consentimiento | Palabras clave de baja y plazo de 10 días hábiles vigentes desde 11-abr-2025; la parte "revocar todo" se aplazó hasta 31-ene-2027 [F: https://docs.fcc.gov/public/attachments/DA-26-12A1.pdf]. Troutman (17-sep-2026) reporta un proyecto de Report & Order que cambiaría el marco, sin votación final en el artículo [F: https://www.troutman.com/insights/fcc-revises-tcpa-revocation-of-consent-rules-that-were-set-to-go-into-effect-in-january/] | STOP universal propagado a todos los canales por defecto; **por confirmar con Ecomfy/asesor legal** el estado final antes de producción |
 | STIR/SHAKEN | Obligatorio para proveedores en redes IP; el 28-abr-2026 la FCC propuso endurecer atestaciones (propuesta, no regla final) [F: https://docs.fcc.gov/public/attachments/DOC-421205A1.txt] | Telefonía con atestación A para números propios verificados; no prometer más |
 | Branded calling / RCD | En feb-2025 la FCC decidió no regularlo; en oct-2025 abrió una propuesta sobre identidad de llamante, pendiente de regla final [F: https://www.federalregister.gov/documents/2025/12/05/2025-22063/advanced-methods-to-target-and-eliminate-robocalls] | Servicio voluntario hoy; se diseña para poder cumplir una futura exigencia |
 | Consentimiento para marcación automática/SMS | La TCPA exige consentimiento previo y, para telemarketing, por escrito [CG: confirmar con 47 CFR 64.1200] | SMS solo con consentimiento documentado y baja con STOP |
@@ -220,7 +220,7 @@ Regla de priorización: *(leads afectados × recuperación posible) ÷ (costo + 
 
 ## 13. Pregunta final: mejorar la contactabilidad un 30 %
 
-**Número de partida.** La métrica es **M3, tasa de contacto con humano** = leads con ≥1 conversación de ≥ 30 s / leads recibidos (§8). La línea base se mide **antes de cambiar nada**, con las 4 semanas previas de CDR de Ecomfy, separada por operador destino, hora local, estado, fuente de lead y agente. El "30 %" lo entiendo como **mejora relativa sobre ese valor**: ilustración aritmética, no dato, si la base fuera 20 %, la meta sería 26 %. Si Ecomfy se refiere a 30 puntos porcentuales o a otra definición de contactabilidad, lo confirmamos antes de empezar (**PENDIENTE: confirmar con cliente**).
+**Número de partida.** La métrica es **M3, tasa de contacto con humano** = leads con ≥1 conversación de ≥ 30 s / leads recibidos (§8). La línea base se mide **antes de cambiar nada**, con las 4 semanas previas de CDR de Ecomfy, separada por operador destino, hora local, estado, fuente de lead y agente. El "30 %" lo entiendo como **mejora relativa sobre ese valor**: ilustración aritmética, no dato, si la base fuera 20 %, la meta sería 26 %. Si Ecomfy se refiere a 30 puntos porcentuales o a otra definición de contactabilidad, lo confirmamos antes de empezar (**por confirmar con Ecomfy**).
 
 **Qué desarrollaría primero.** La medición, antes que cualquier compra: la ingesta de CDR y el embudo por dimensiones (§3, fase 1). Sin ella no sé si el problema pesa más en reputación del número, en cómo se marca o en la calidad del lead, y cualquier inversión sería una apuesta. En paralelo, lo que no necesita datos para ser correcto: lookup y scrub DNC en la entrada de leads, y las llamadas de prueba por operador.
 

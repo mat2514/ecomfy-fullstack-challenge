@@ -1,6 +1,6 @@
 # ADR-007 — Idempotencia de webhooks
 
-**Estado**: aceptada · **Fecha**: 2026-11-29. Investigación: `docs/research/03-idempotencia-webhooks.md`.
+**Estado**: aceptada · **Fecha**: 2026-11-29.
 
 ## Decisión
 `INSERT INTO webhook_events(provider, provider_event_id) ... ON CONFLICT DO NOTHING RETURNING` **en la misma transacción** que crea la llamada. Sin fila devuelta → duplicado → HTTP 200 con `{duplicate:true}`, sin efectos secundarios ni eventos nuevos. Segunda barrera: `UNIQUE(provider, provider_call_id)` en `calls`. Conservación 7 días (supuesto) con purga como mejora.

@@ -1,6 +1,6 @@
 # ADR-004 — Asignación única y cancelación de intentos
 
-**Estado**: aceptada · **Fecha**: 2026-11-29. Detalle comparativo en `docs/research/01-asignacion-unica.md`.
+**Estado**: aceptada · **Fecha**: 2026-11-29.
 
 ## Decisión
 1. **Reserva de agentes (despacho)** en una transacción: calcular elegibles y reservar con un único UPDATE condicional:

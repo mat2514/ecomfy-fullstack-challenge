@@ -186,7 +186,7 @@ Cliente → servidor: `{type:'ack', callId}` (el pong del heartbeat lo contesta 
 - **Sweeper**: cada `SWEEP_INTERVAL_MS` (250 ms) ejecuta UPDATEs atómicos para vencer llamadas, finalizar `WRAP_UP` y desconectar agentes sin latido; funciona con varias instancias sin coordinación adicional.
 - **Arranque**: al iniciar, los agentes `AVAILABLE|RINGING` pasan a `DISCONNECTED` (no hay sockets), sus intentos se cancelan y las llamadas activas se reevalúan por el sweeper.
 
-## 7. Revisión adversarial del diseño (Gate C)
+## 7. Revisión crítica del diseño
 Intenté romper el diseño buscando carreras; cada objeción y su resolución:
 
 | # | Objeción | Resolución |

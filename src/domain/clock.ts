@@ -1,4 +1,4 @@
-/** Reloj inyectable: permite fake timers deterministas en pruebas (docs/research/06). */
+/** Reloj inyectable: permite fake timers deterministas en pruebas. */
 export interface Clock {
   now(): number; // epoch ms
 }

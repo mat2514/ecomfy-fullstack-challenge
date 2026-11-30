@@ -32,7 +32,7 @@ Transiciones: `AVAILABLE→RINGING` (al ser reservado por una llamada), `RINGING
 
 ## Tiempos (por defecto)
 - `QUEUE_MAX_WAIT_MS = 20000`: máximo en cola sin que ningún agente esté disponible → `NO_ANSWER`.
-- `RING_TIMEOUT_MS = 30000`: timbre máximo desde el **primer** timbre (alineado con el valor por defecto de `<Dial>` de Twilio, 30 s [F: ver `docs/research/04`]) → `NO_ANSWER`.
+- `RING_TIMEOUT_MS = 30000`: timbre máximo desde el **primer** timbre (alineado con el valor por defecto de `<Dial>` de Twilio, 30 s) → `NO_ANSWER`.
 - `DISCONNECT_GRACE_MS = 5000`: ventana de gracia para reconexión del WS del agente.
 - `POST_ACCEPT_GRACE_MS = 15000`: gracia tras aceptar.
 - `WRAP_UP_MS = 3000`: tiempo de cierre; el agente vuelve a `AVAILABLE` al vencer.

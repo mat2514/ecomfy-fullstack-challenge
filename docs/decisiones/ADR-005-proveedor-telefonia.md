@@ -1,6 +1,6 @@
 # ADR-005 — Aislamiento del proveedor de telefonía (puerto/adaptador)
 
-**Estado**: aceptada · **Fecha**: 2026-11-29. Mapeo a Twilio/Telnyx en `docs/research/07-puertos-y-adaptadores-proveedores.md`.
+**Estado**: aceptada · **Fecha**: 2026-11-29.
 
 ## Opciones
 1. Llamar al SDK del proveedor desde el motor → acopla negocio y proveedor.

@@ -1,6 +1,6 @@
 # ADR-006 — Comunicación en tiempo real
 
-**Estado**: aceptada · **Fecha**: 2026-11-29. Comparativa: `docs/research/02-tiempo-real.md`.
+**Estado**: aceptada · **Fecha**: 2026-11-29.
 
 ## Decisión
 - **WebSocket (`ws`)** servidor→cliente para eventos; **HTTP** para comandos con resultado explícito (claim, reject, end).
